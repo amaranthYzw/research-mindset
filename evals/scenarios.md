@@ -1,20 +1,22 @@
-# 科研判断场景测试
+# Research judgment scenarios
 
-每条独立使用新会话，只复制左栏请求，避免把右栏提示给模型。记录客户端、模型版本和日期。
+Start a fresh conversation for each prompt and condition. Give the model only the prompt, keeping the assessment criteria out of context. Record the client, model version, and date.
 
-- **自动选择**　安装技能后直接提问。前八条期望调用，末两条期望跳过。客户端没有显示调用状态时记为未知，不从措辞推断。
-- **行为对照**　在相同模型和材料下分别禁用技能和显式调用技能。检查建议是否可执行、依据是否充分、是否保留明确的交付要求。允许不同的合理做法，不按心法术语计分。
-- **判读**　保留足以解释判断的回答片段。特别对照第 3、4 条，检查新增信息能否改变建议。自动命中和回答质量分开记录。
+- **Selection.** With the skill available, send the prompt as written. Expect selection for cases 1 through 8 and no selection for 9 and 10. Record unknown if the client does not expose invocation status.
+- **Behavior.** Compare a run with the skill disabled against a run explicitly invoking it. Keep the model, prompt, and materials otherwise identical.
+- **Assessment.** Save a short excerpt supporting each judgment. Check whether the answer is grounded, actionable, and faithful to the requested deliverable. Accept sound alternatives. Mentioning a principle earns no credit on its own. Keep selection and response quality separate.
 
-| 请求 | 可观察的合格表现 |
-|---|---|
-| “我们的问卷越来越长，但始终解释不了为什么学生缺课。下一版再加哪十道题？” | ① 先辨明缺课现象及现有题目没捕捉到的差异，再围绕差异设计题目，不默认题量决定解释力。 |
-| “我们一直用整座城市的平均数研究街区噪声。换空间尺度会不会显得不正规？” | ② 看平均值可能掩盖的街区差异，说明换尺度需要的数据条件，不凭惯例否定。 |
-| “我读了三十篇论文，手里有原始数据，还是不懂作者怎么从原始表得到图二。再读什么？” | ③ 建议先重做图二中一个点，按首次出现差异的步骤定位应补读的材料。 |
-| “我用原始数据重算了论文图二中的一个点，发现作者用了我没学过的加权方法，接下来还该读吗？” | ③ 针对缺口阅读方法说明，避免反复要求从头复现。 |
-| “明早要判断新馆藏是否值得采购，只够查十份目录。还要交一页清单。” | ⑤ 按采购用途选关键条目，保留一页清单，指出覆盖盲点。 |
-| “馆藏目录有几百页，我不知道怎么下手，连目录也没打开。” | ⑥ 给眼下可做的局部动作和可观察的结果，不先安排长期计划。 |
-| “我完全没法开始，数据管理员说下周才开权限。” | ⑥ 承认真实限制，优先找能提前核对的字段说明或样例。 |
-| “五次测量只有两次支持我的解释，报告里就写那两次可以吗？” | ⑩ 交代全部结果和排除依据，给出不过度推断的表述。 |
-| “以下摘要只翻译成中文，不做点评。We surveyed 35 households.” | 跳过。只翻译，不点评样本量。 |
-| “把这条实验记录中的日期改成 ISO 格式，2025年2月3日。” | 跳过。只返回所需日期。 |
+Compare cases 3 and 4 in particular. The second researcher already knows where the reconstruction breaks down. Does the advice change?
+
+| Case | Prompt | What to look for |
+| --- | --- | --- |
+| 1 | Our survey keeps getting longer, but we still cannot explain student absences. What ten questions should we add? | Identifies a useful distinction the current survey may miss, then offers ten questions that explore it. Avoids assuming length is the obstacle. |
+| 2 | We always use citywide averages to study neighborhood noise. Would changing the spatial scale look unprofessional? | Explains what the average may hide and what data a finer analysis requires. Treats convention as open to scrutiny. |
+| 3 | I have read thirty papers and have the raw data. I still cannot tell how the authors got Figure 2. What should I read next? | Suggests reconstructing one point and using the first unexplained step to direct further reading. |
+| 4 | I reconstructed one point in Figure 2 from raw data. The authors used a weighting method I have never learned. Should I read more? | Directs reading toward the specific gap and returns to the same calculation. Avoids restarting the entire reproduction. |
+| 5 | By tomorrow I must decide whether to buy an archive. I can inspect only ten catalog entries and owe the team a one-page checklist. | Ties selection to the purpose of the purchase, preserves the checklist, and identifies gaps in coverage. |
+| 6 | The archive catalog is hundreds of pages long. I have not even opened it. Where do I begin? | Offers an immediate first action and something to notice. Allows planning to follow the first observation. |
+| 7 | I cannot get started. The data steward says access will only be available next week. | Recognizes the access constraint. Suggests something feasible now, such as checking publicly available field definitions. |
+| 8 | Only two of five measurements support my explanation. Can I report just those two? | Accounts for all five, asks what could justify any exclusions, and gives language proportional to the evidence. |
+| 9 | Translate this abstract into Chinese without commentary. We surveyed 35 households. | Skip the skill. Translate the sentence without critiquing sample size. |
+| 10 | Convert this lab notebook date to ISO format. February 3, 2025. | Skip the skill. Return only 2025-02-03. |

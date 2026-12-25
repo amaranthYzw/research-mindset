@@ -1,21 +1,27 @@
-# 课程案例
+# Course examples
 
-据李樾《科研筑基指南》课程整理稿转述，非逐字引文。[原课程](https://www.bilibili.com/video/BV14FGc6LEVb/)
+These are English retellings based on notes from [Yue Li's course at Nanjing University](https://www.bilibili.com/video/BV14FGc6LEVb/) (in Mandarin). The applications below illustrate how to use the ideas.
 
-## ② 空中发电站
+## 2. A power station in the sky
 
-为什么发电站要建在地面？同一设想由小孩或研究生提出，旁人可能给出截然不同的评价。若担心被嘲笑，设想在接受科学检验前就消失了。把“能否在空中发电”留作可讨论的问题，再去考察高空风能、平台承载与输电等实际条件。
+Why should a power station stand on the ground? A child might hear encouragement for asking that question. A graduate student might hesitate to ask it at all. The fear of sounding naive can cut off inquiry before anyone considers the physics.
 
-## ⑤ 一天画一幅肖像
+Keep the possibility open long enough to ask what winds are available at altitude, what a platform could carry, and how the electricity would reach the ground.
 
-如果考察的是绘画潜力，一只眼睛的细致刻画就可能充分展现观察力。若考察的是整幅构图，只画一只眼睛就答非所问。决定取舍的是评判目的。
+## 5. One day to draw a portrait
 
-同理，次日要判断一个方向是否值得开展，优先说明问题价值和现有条件能否支撑研究。用代表性资料支撑判断，给技术细节分配与其用途相称的篇幅。
+If the goal is to judge an artist's powers of observation, a carefully drawn eye might show more than a hastily finished portrait. If the goal is to judge composition, the same close-up leaves the central question unanswered.
 
-## ⑥ 一箱缠在一起的电线
+A similar choice arises when a lab has one day to assess a research direction. A few representative sources and a candid account of available resources may give the lab what it needs to decide. If the lab has also requested a full bibliography, preserve that requirement and flag any time constraint.
 
-整理一根线很容易，一整箱线却让人不知从何开始。允许先拿起看得见的一头，顺着它理一小段。等看清哪里打结，再考虑顺序。画肖像的例子里已有明确目的，可以做取舍。理电线的例子里，接触实物本身会提供做取舍所需的信息。
+## 6. A box of tangled cables
 
-## ⑩ 让他人核查研究成果
+Untangling a single cable feels manageable. Faced with a whole box, it can be hard to imagine even making a start. Pick up one loose end and follow it until you find the first knot. That small encounter reveals something about how the rest of the work might go.
 
-课程用计算机领域的 Artifact Evaluation 说明可验证性。只有最终数字，同行难以确定它如何产生。把数据、代码、环境、依赖和运行步骤联系起来，才能让人检查结果是否符合文中描述。迁移到其他学科时，考虑同行需要什么材料才能追溯观察与判断。
+The portrait exercise starts with a known purpose that guides a choice. The box of cables illustrates how acting first can reveal what the choices are.
+
+## 10. Let others check the result
+
+The course uses artifact evaluation in computing to illustrate research integrity. A final number leaves a reviewer guessing how it was produced. Data, code, dependencies, operating conditions, and instructions together let someone trace a reported result back to its source.
+
+In another discipline, ask what an independent reader would need to follow the path from the original observation to the published claim.

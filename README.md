@@ -1,80 +1,82 @@
-# Research Mindset · 科研心法
+# Research Mindset
 
-一个帮助研究者判断**下一步该做什么**的中文 Agent Skill。适合在选题、设计实验、研究受阻，或拿不准证据能支撑什么结论时使用。
+An Agent Skill for deciding **what to try next** in research. It helps you question a familiar problem formulation, choose between reading and experimenting, and judge how much your evidence supports.
 
-基于南京大学李樾教授公开课程中的六则心法独立整理。适用于不同学科，无需绑定项目或配置外部服务。
+The skill draws on six principles from [Yue Li's research course at Nanjing University](https://www.bilibili.com/video/BV14FGc6LEVb/). The instructions are in English. The agent replies in your language by default.
 
-## 同一句“还要继续读吗？”，可能有两种答案
+## Should I keep reading?
 
-> 我读了三十篇论文，手头有原始数据，还是不懂作者怎么得到图二。还要继续读吗？
+> I've read thirty papers and have the raw data. I still can't tell how the authors got Figure 2. What should I read next?
 
-先挑图二里一个能对应到原始数据的点，试着从头算一遍。把筛选、分组、计算各步的中间值写下来。第一次不知道该怎么往下算的地方，就是你回头查论文的起点。
+Pick one point in Figure 2 and try to reconstruct it. Keep the intermediate numbers as you filter, group, and aggregate the rows. Where you first have to guess, go back to the paper with that specific question.
 
-> 我算过了。用算术平均数对不上，作者提到用抽样权重校正，但我没学过。还要继续读吗？
+> I tried that. My arithmetic mean doesn't match. The authors mention sampling weights, which I've never used. Should I keep reading?
 
-这时值得读。先查数据说明书中权重列的含义，再核对图二统计的对象和分母。拿刚才那个点重算，保留两种算法的差异。
+Yes. Start with the entry for the weight variable in the data dictionary. Check which population the figure represents and what belongs in the denominator. Recalculate the same point and compare both estimates.
 
-这两段是用法示意。判断是否继续读，取决于你已经试过什么，以及下一次阅读能解决哪个具体困难。
+These illustrative answers differ because the researcher now knows exactly what the next reading needs to explain.
 
-## 安装到 Codex
+## Install in Codex
 
-在 macOS 或 Linux 上获取仓库副本。已下载源码的用户可以跳过克隆，直接进入包含 `SKILL.md` 的目录。
+On macOS or Linux, clone the repository or open an existing checkout.
 
 ```sh
 git clone https://github.com/amaranthYzw/research-mindset.git
 cd research-mindset
 ```
 
-从仓库根目录运行以下命令。它把当前副本链接到个人技能目录，已有同名路径时会停下。保留源码目录，后续更新源码即可更新链接指向的内容。
+Run this from the repository root. It links the checkout into your personal skills directory and stops if it detects an existing installation. Keep the checkout in place so the link stays valid.
 
 ```sh
 target="$HOME/.agents/skills/research-mindset"
-if [ ! -f SKILL.md ] || [ ! -f references/original-cases.md ]; then
-  echo "请先进入 research-mindset 仓库根目录"
-elif [ -e "$target" ] || [ -L "$target" ] || [ -e "$HOME/.codex/skills/research-mindset" ]; then
-  echo "发现同名安装，请先检查现有版本，避免重复加载"
+legacy="${CODEX_HOME:-$HOME/.codex}/skills/research-mindset"
+if [ ! -f SKILL.md ] || [ ! -f references/original-cases.md ] || ! grep -q '^name: research-mindset$' SKILL.md; then
+  echo "Run this from the research-mindset repository root." >&2
+elif [ -e "$target" ] || [ -L "$target" ] || [ -e "$legacy" ] || [ -L "$legacy" ]; then
+  echo "Check the existing research-mindset installation before continuing." >&2
 else
   mkdir -p "$HOME/.agents/skills" && ln -s "$PWD" "$target"
 fi
 ```
 
-也可以将 `SKILL.md`、`references/` 和 `agents/` 一起复制到宿主支持的 `research-mindset/` 目录。详见 [Codex Skills 文档](https://developers.openai.com/codex/skills/)。
+If you prefer a standalone copy, put `SKILL.md`, `references/`, and `agents/` together under `~/.agents/skills/research-mindset/` after checking for an existing installation. See the [Codex skills guide](https://developers.openai.com/codex/skills/) for discovery and configuration.
 
-## 试一次
+## Try it
 
-在 Codex 中输入 `$`，选择 `research-mindset`。可以直接用这个例子。
+In Codex, type `$` and select `research-mindset`, or try this prompt.
 
 ```text
-$research-mindset 我有四百份历史档案，想研究商人迁居。
-明天得决定要不要花一个月做全文转录，今天只来得及看十份。
-该怎么选这十份，重点看什么？
+$research-mindset I have 400 archival records on merchants.
+I want to study changes of residence. Tomorrow I need to decide
+whether to spend a month transcribing everything. I can inspect
+ten records today. Which ten should I pick and what should I look for?
 ```
 
-观察回答有没有区分经商地和居住地，有没有告诉你怎样用十份档案判断全文转录的价值。再试着去掉截止日期，把困惑换成“我连第一份档案都不知道怎么看”，看看建议会怎样改变。
+Look for advice that distinguishes a business address from a home address and helps you decide whether full transcription is worth the time. Then remove the deadline and ask how to approach the first unfamiliar record. What changes?
 
-宿主也可以根据任务自动选择此技能。需要确保调用时，请显式指定。单纯翻译、排版、解释概念或修复代码通常无需调用。
+Codex can also select the skill automatically. Use an explicit mention when you want to be sure. Routine translation, formatting, explanations, and debugging fall outside the intended scope.
 
-## 六则心法
+## Six principles
 
-保留课程原编号，方便对照原讲。每次回答只展开与当前任务相关的部分。
+The numbers follow the original course. The agent uses whichever principles matter for the decision at hand.
 
-| 心法 | 它会怎样影响判断 |
+| Principle | A question it brings to the work |
 | --- | --- |
-| ① 研究问题远比方法重要 | 去掉方法名称后，能否说清要解释的现象？ |
-| ② 想象力的解禁在于一念之间 | 哪个看似不可改变的前提，其实只是惯例？ |
-| ③ 警惕先理论再实践的惯性思维 | 先亲手重现哪一步，能看清还缺什么知识？ |
-| ⑤ 识别主次矛盾，是万门之钥 | 在现有时间和资源下，哪件事最影响决策？ |
-| ⑥ 拖延枷锁在于解构复杂能力的失信 | 还看不清全局时，能先从哪里动手？ |
-| ⑩ 科研不守正，误得是一生道途 | 把不符合预期的结果也纳入考虑，结论还能说到哪一步？ |
+| 1. Revisit the research question | If we leave out the method, what phenomenon still needs explaining? |
+| 2. Challenge convention | Which apparent constraint is a habit we could reconsider? |
+| 3. Learn through practice | What could we reproduce to find out what we need to learn? |
+| 5. Set priorities | Which uncertainty matters most for the decision we face? |
+| 6. Find a way to start | What can we examine before we understand the whole task? |
+| 10. Protect research integrity | What can we still claim when we account for conflicting results? |
 
-[阅读完整指令](SKILL.md) · [课程案例转述](references/original-cases.md) · [十个测试场景](evals/scenarios.md)
+[Full instructions](SKILL.md) · [Course examples](references/original-cases.md) · [Ten evaluation scenarios](evals/scenarios.md)
 
-## 如何评估和贡献
+## Evaluation and contributions
 
-技能本身只提供文字指令，不运行后台任务，也不维护用户画像或跨会话记录。回答质量取决于模型和所给材料。测试场景用于人工对照，目前没有系统性效果评测。
+The skill consists of written instructions. It has no background process, external service dependency, or persistent user profile of its own. The evaluation scenarios support manual comparisons. We have not established a systematic performance improvement.
 
-欢迎提交匿名化的失败案例。请附上使用的客户端和模型、原始提问、是否显式调用、关键回答片段，以及你认为哪项判断需要改变。请移除未公开的数据、身份信息与密钥。修改指令时，最好同时给出一个相近但应采取不同做法的例子。
+To report a failure, share a sanitized prompt, the client and model version, how you invoked the skill, and a short excerpt showing the decision you would change. Remove private data, identifying details, and credentials. For proposed changes, a similar case that should lead to different advice is especially useful.
 
-## 来源与署名
+## Attribution
 
-课程来源为李樾教授的[《南京大学结丹期教授助你科研筑基》](https://www.bilibili.com/video/BV14FGc6LEVb/)。本项目由学习者根据课程笔记独立整理，非南京大学或讲者官方项目。面向 Agent 的行为指令、使用示例和测试场景由项目整理者编写，不代表讲者原话。课程视频和课件未随项目分发。
+This independent project adapts study notes from [Professor Yue Li's course on research fundamentals](https://www.bilibili.com/video/BV14FGc6LEVb/) at Nanjing University. The linked lectures are in Mandarin. The English instructions, examples, and evaluations reflect the project authors' interpretation. Neither the lecturer nor the university is affiliated with this project. The course videos and slides are not distributed here.
