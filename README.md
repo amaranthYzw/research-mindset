@@ -80,3 +80,7 @@ To report a failure, share a sanitized prompt, the client and model version, how
 ## Attribution
 
 This independent project adapts study notes from [Professor Yue Li's course on research fundamentals](https://www.bilibili.com/video/BV14FGc6LEVb/) at Nanjing University. The linked lectures are in Mandarin. The English instructions, examples, and evaluations reflect the project authors' interpretation. Neither the lecturer nor the university is affiliated with this project. The course videos and slides are not distributed here.
+
+## License
+
+The [MIT License](LICENSE) covers the original work in this repository. It does not grant rights to the linked course videos, slides, or other third-party materials.
