@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研心法"
+  short_description: "用李樾教授的六则心法审视研究问题、判断轻重缓急并推进实践"
+  default_prompt: "请用 $research-mindset 独立分析我的科研困惑，给出有依据的判断和具体建议。"
