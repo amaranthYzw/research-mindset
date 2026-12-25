@@ -1,86 +1,76 @@
 # Research Mindset
 
-An Agent Skill for deciding **what to try next** in research. It helps you question a familiar problem formulation, choose between reading and experimenting, and judge how much your evidence supports.
+**Six principles of scientific thinking for AI agents.**
 
-The skill draws on six principles from [Yue Li's research course at Nanjing University](https://www.bilibili.com/video/BV14FGc6LEVb/). The instructions are in English. The agent replies in your language by default.
+Research Mindset is an Agent Skill inspired by Professor Yue Li's [course on research fundamentals at Nanjing University](https://www.bilibili.com/video/BV14FGc6LEVb/). It helps AI agents exercise independent judgment throughout research, from formulating a question to interpreting evidence.
 
-## Should I keep reading?
+Reading papers, writing code, and running experiments are only part of research. Good research also requires knowing which questions matter, questioning established assumptions, learning through practice, and recognizing the limits of one's conclusions.
 
-> I've read thirty papers and have the raw data. I still can't tell how the authors got Figure 2. What should I read next?
+## The six principles
 
-Pick one point in Figure 2 and try to reconstruct it. Keep the intermediate numbers as you filter, group, and aggregate the rows. Where you first have to guess, go back to the paper with that specific question.
+The principles retain their numbering from the original course.
 
-> I tried that. My arithmetic mean doesn't match. The authors mention sampling weights, which I've never used. Should I keep reading?
+| Principle | How it guides the agent |
+| --- | --- |
+| **1. The research question matters more than the method** | Examine how the problem is defined. Look for overlooked phenomena and develop new formulations that may lead to new solutions. |
+| **2. Question what seems obvious** | Challenge assumptions inherited from convention. Explore unconventional possibilities while respecting scientific constraints. |
+| **3. Learn through practice** | Engage with representative work, reproduce key results, and let the difficulties encountered guide further study. |
+| **5. Identify what matters most** | Understand the purpose of a task and prioritize what is decisive given the available time and resources. |
+| **6. Find a way to start** | Begin with a small, accessible part of a complex problem. Let direct experience reveal how to proceed. |
+| **10. Uphold research integrity** | Let evidence determine conclusions, account for conflicting results, and make research verifiable. |
 
-Yes. Start with the entry for the weight variable in the data dictionary. Check which population the figure represents and what belongs in the denominator. Recalculate the same point and compare both estimates.
+## How it works
 
-These illustrative answers differ because the researcher now knows exactly what the next reading needs to explain.
+The skill applies these principles both to the agent's own research actions and to the advice it gives a researcher.
 
-## Install in Codex
+- **Principle-driven:** The agent selects the relevant principles according to the situation.
+- **Independent judgment:** The agent explains its reasoning and challenges unsupported assumptions, including the user's.
+- **Action-oriented:** The agent connects its analysis to practical next steps whenever appropriate.
+- **Domain-agnostic:** The same principles apply across research disciplines.
 
-On macOS or Linux, clone the repository or open an existing checkout.
+The skill uses the current conversation and available research materials. It has no mandatory workflow, external service dependencies, or persistent memory of its own.
 
-```sh
-git clone https://github.com/amaranthYzw/research-mindset.git
-cd research-mindset
+## Installation
+
+Research Mindset follows the open [Agent Skills](https://agentskills.io/) format. Its core instructions require no agent-specific tools.
+
+Install globally using the [skills CLI](https://github.com/vercel-labs/skills), then select your agent (e.g., Claude Code, Codex, Cursor, or OpenCode):
+
+```bash
+npx skills add amaranthYzw/research-mindset -g
 ```
 
-Run this from the repository root. It links the checkout into your personal skills directory and stops if it detects an existing installation. Keep the checkout in place so the link stays valid.
+For manual installation, place `SKILL.md` and the `references/` directory together in your agent's skills directory under `research-mindset/`. The optional `agents/openai.yaml` file supplies Codex interface metadata.
 
-```sh
-target="$HOME/.agents/skills/research-mindset"
-legacy="${CODEX_HOME:-$HOME/.codex}/skills/research-mindset"
-if [ ! -f SKILL.md ] || [ ! -f references/original-cases.md ] || ! grep -q '^name: research-mindset$' SKILL.md; then
-  echo "Run this from the research-mindset repository root." >&2
-elif [ -e "$target" ] || [ -L "$target" ] || [ -e "$legacy" ] || [ -L "$legacy" ]; then
-  echo "Check the existing research-mindset installation before continuing." >&2
-else
-  mkdir -p "$HOME/.agents/skills" && ln -s "$PWD" "$target"
-fi
-```
+For an agent without native skill support, provide `SKILL.md` as instructions and supply the referenced examples when needed.
 
-If you prefer a standalone copy, put `SKILL.md`, `references/`, and `agents/` together under `~/.agents/skills/research-mindset/` after checking for an existing installation. See the [Codex skills guide](https://developers.openai.com/codex/skills/) for discovery and configuration.
+## Usage
 
-## Try it
-
-In Codex, type `$` and select `research-mindset`, or try this prompt.
+Invoke the skill using your agent’s skill mechanism, or let a compatible agent select it automatically. For example:
 
 ```text
-$research-mindset I have 400 archival records on merchants.
-I want to study changes of residence. Tomorrow I need to decide
-whether to spend a month transcribing everything. I can inspect
-ten records today. Which ten should I pick and what should I look for?
+Use research-mindset. I have a proposed research method.
+Help me examine the underlying problem and whether my approach is justified.
 ```
 
-Look for advice that distinguishes a business address from a home address and helps you decide whether full transcription is worth the time. Then remove the deadline and ask how to approach the first unfamiliar record. What changes?
+Other suitable requests include:
 
-Codex can also select the skill automatically. Use an explicit mention when you want to be sure. Routine translation, formatting, explanations, and debugging fall outside the intended scope.
+- "Which experiment would help me understand why the current approach fails?"
+- "I've read extensively but still don't know how to begin. What should I do?"
+- "Do these results actually support the conclusion I'm drawing?"
 
-## Six principles
+The skill is written in English and responds in the user's language by default.
 
-The numbers follow the original course. The agent uses whichever principles matter for the decision at hand.
+## Project files
 
-| Principle | A question it brings to the work |
-| --- | --- |
-| 1. Revisit the research question | If we leave out the method, what phenomenon still needs explaining? |
-| 2. Challenge convention | Which apparent constraint is a habit we could reconsider? |
-| 3. Learn through practice | What could we reproduce to find out what we need to learn? |
-| 5. Set priorities | Which uncertainty matters most for the decision we face? |
-| 6. Find a way to start | What can we examine before we understand the whole task? |
-| 10. Protect research integrity | What can we still claim when we account for conflicting results? |
+- [SKILL.md](SKILL.md) — the six principles as agent instructions.
+- [Course examples](references/original-cases.md) — examples that illustrate the original ideas.
+- [Evaluation scenarios](evals/scenarios.md) — ten cases for testing research judgment and skill selection. Systematic performance gains have yet to be established.
 
-[Full instructions](SKILL.md) · [Course examples](references/original-cases.md) · [Ten evaluation scenarios](evals/scenarios.md)
+## Acknowledgements
 
-## Evaluation and contributions
-
-The skill consists of written instructions. It has no background process, external service dependency, or persistent user profile of its own. The evaluation scenarios support manual comparisons. We have not established a systematic performance improvement.
-
-To report a failure, share a sanitized prompt, the client and model version, how you invoked the skill, and a short excerpt showing the decision you would change. Remove private data, identifying details, and credentials. For proposed changes, a similar case that should lead to different advice is especially useful.
-
-## Attribution
-
-This independent project adapts study notes from [Professor Yue Li's course on research fundamentals](https://www.bilibili.com/video/BV14FGc6LEVb/) at Nanjing University. The linked lectures are in Mandarin. The English instructions, examples, and evaluations reflect the project authors' interpretation. Neither the lecturer nor the university is affiliated with this project. The course videos and slides are not distributed here.
+This independent project is based on six principles from [Professor Yue Li's lectures on research fundamentals](https://www.bilibili.com/video/BV14FGc6LEVb/) at Nanjing University. The lectures are in Mandarin. The English agent instructions are an independent adaptation of course notes. The project is not affiliated with or endorsed by the lecturer or university.
 
 ## License
 
-The [MIT License](LICENSE) covers the original work in this repository. It does not grant rights to the linked course videos, slides, or other third-party materials.
+[MIT](LICENSE) for the original work in this repository. The linked lectures and other third-party materials retain their respective rights.
